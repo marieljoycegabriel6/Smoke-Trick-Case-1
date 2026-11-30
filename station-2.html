@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station 2: 2nd-hand smoke</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Nunito",system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;color:#1D2433;background:#eef4fb;padding:14px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.num{width:64px;height:64px;border-radius:50%;background:#5b8def;color:#fff;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #1D2433;flex:none}
+.top h1{margin:0;font-size:28px} .top .case{font-size:15px;color:#2f5d8a;font-weight:800}
+.hi{font-size:18px;font-weight:900;color:#2f5d8a;min-height:1em}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:3px solid #1D2433;border-radius:20px;box-shadow:5px 5px 0 #1D2433;padding:16px 18px}
+.pic{display:flex;justify-content:center;background:#f7f9fc;border-radius:14px;padding:6px}
+.pic svg{width:100%;max-width:360px;height:auto}
+.en{font-size:30px;font-weight:800;line-height:1.3;margin:14px 0 6px}
+.en mark{background:#fff3b0;border-bottom:4px solid #5b8def;padding:0 4px;border-radius:4px}
+.zh{font-size:20px;color:#555;margin-bottom:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:900;border:3px solid #1D2433;border-radius:16px;box-shadow:3px 3px 0 #1D2433;cursor:pointer;color:#1D2433;padding:14px 18px;font-size:22px;background:#fff}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1D2433}
+button[disabled]{opacity:.6;cursor:default}
+.listen{background:#5b8def;color:#fff;flex:1;font-size:26px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:2px dashed #d5dce6}
+.step:last-of-type{border-bottom:0}
+.si{width:40px;height:40px;border-radius:50%;background:#2f5d8a;color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.si.ok{background:#22a35a}
+.st{flex:1;min-width:0}
+.st b{font-size:20px} .st p{margin:3px 0 0;font-size:18px;line-height:1.35} .st .c{font-size:15px;color:#666}
+.key{display:inline-block;background:#fff3b0;border:2px solid #5b8def;border-radius:10px;padding:2px 10px;font-weight:900;font-size:22px}
+.say{background:#5b8def;color:#fff;font-size:20px;padding:8px 14px;margin-top:8px}
+.rec{background:#ff6b6b;color:#fff;font-size:20px;padding:8px 14px;margin-top:8px}
+.rec.on{background:#1D2433;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:3px 3px 0 #ff6b6b}}
+.small{font-size:18px;padding:8px 12px}
+.status{font-size:15px;font-weight:800;color:#22a35a;margin-top:6px;min-height:1em}
+.status.bad{color:#d64545}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.choices button{font-size:19px;padding:8px 12px}
+.choices button.right{background:#A7F3C4}
+.choices button.wrong{background:#ffd0d0}
+.pad{width:100%;max-width:340px;aspect-ratio:4/3;border:3px dashed #2f5d8a;border-radius:12px;background:#fff;touch-action:none;display:block;margin-top:8px}
+.colors{display:flex;gap:6px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;border:3px solid #1D2433;padding:0;box-shadow:none}
+.dot.sel{outline:3px solid #5b8def;outline-offset:2px}
+.rep{background:#f7f9fc;border-left:6px solid #5b8def;padding:8px 10px;border-radius:8px;font-size:19px;font-weight:800;margin-top:4px}
+.done{width:100%;margin-top:12px;background:#A7F3C4;font-size:24px}
+.tip{font-size:14px;color:#777;text-align:center;margin-top:8px}
+</style></head><body><div class="wrap">
+<div class="top"><div class="num">2</div><div><div class="case">Case #2: Smoke’s New Disguise · 偵探線索</div><h1>Clue 2 &nbsp;線索 2</h1><div class="hi" id="hi"></div></div></div>
+<div class="grid">
+<div class="card">
+<div class="pic"><svg role="img" aria-label="picture" viewBox="0 0 120 80"><rect x="4" y="52" width="34" height="9" rx="4.5" fill="#fff" stroke="#333" stroke-width="2.5"/><path d="M40 46c-1-7 7-10 11-5 3-6 12-3 10 3 5 1 4 9-2 9H44c-6 0-7-6-4-7z" fill="#e8e8e8" stroke="#888" stroke-width="2"/><path d="M60 30c0-6 6-8 9-4 3-5 10-2 8 3 4 1 3 7-2 7H64c-5 0-6-5-4-6z" fill="#e8e8e8" stroke="#888" stroke-width="2"/><circle cx="96" cy="40" r="18" fill="#fff" stroke="#333" stroke-width="3"/><path d="M88 36l5 2M104 36l-5 2" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="96" cy="49" rx="4" ry="3.5" fill="#333"/><path d="M76 18l-5-5M80 14l-2-7M84 16l1-7" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round"/><text x="80" y="76" font-size="11" font-family="Arial" font-weight="bold" fill="#c0392b">cough!</text></svg></div>
+<div class="en">Other people breathe the smoke. It is <mark>2nd-hand smoke</mark>.</div>
+<div class="zh">別人會吸到煙。這是二手菸。</div>
+<div class="btns"><button class="listen" id="listen">🔊 Listen ×2</button><button id="zhbtn">🔊 中文</button></div>
+</div>
+<div class="card">
+<div class="step"><div class="si" id="s1">1</div><div class="st"><b>🔊 Listen &amp; say 聽、說</b><p>Say it 2 times: <span class="key">2nd-hand smoke</span> <span class="c">(二手菸)</span></p>
+  <div class="btns"><button class="say" id="wordbtn">🔊 2nd-hand smoke ×2</button><button class="rec" id="recbtn">🎤 Record me 錄音</button></div>
+  <div class="status" id="recstatus"></div></div></div>
+<div class="step"><div class="si">2</div><div class="st"><b>🤸 Do 做</b><p>One student pretends to vape. Everyone else covers their nose. Say: “2nd-hand smoke!” Swap once.</p><p class="c">一位同學假裝吸電子煙，其他人摀住鼻子，說：「2nd-hand smoke!」換一個人再做一次。</p></div></div>
+<div class="step"><div class="si" id="s3">3</div><div class="st"><b>❓ Choose 選</b><p>Other people breathe the smoke. It is ______.</p><p class="c">別人吸到的煙叫做什麼？</p>
+  <div class="choices" id="choices"><button data-a="fresh air">🌳 fresh air</button><button data-a="water">💧 water</button><button data-a="2nd-hand smoke">💨 2nd-hand smoke</button></div>
+  <div class="status" id="qstatus"></div></div></div>
+<div class="step"><div class="si" id="s4">4</div><div class="st"><b>✏️ Draw 畫</b><p>Circle the word on your Detective card, box 2. Draw a small picture here too.</p><p class="c">在偵探卡第 2 格圈出答案，也在這裡畫一個小圖。</p>
+  <canvas class="pad" id="pad" width="480" height="360"></canvas>
+  <div class="colors" id="colors"><button class="dot sel" style="background:#1D2433" data-c="#1D2433" aria-label="black"></button><button class="dot" style="background:#f4b400" data-c="#f4b400" aria-label="yellow"></button><button class="dot" style="background:#2f5d8a" data-c="#2f5d8a" aria-label="blue"></button><button class="dot" style="background:#d64545" data-c="#d64545" aria-label="red"></button>
+    <button class="small" id="clear">🧽 Clear</button><button class="small" id="sendpic" style="background:#A7F3C4">📤 Send 送出</button></div>
+  <div class="status" id="picstatus"></div></div></div>
+<div class="step"><div class="si">5</div><div class="st"><b>✅ Check 檢查</b><p>Checker: look at every card. “Same? Yes!”</p><p class="c">檢查員：看看每個人的卡，一樣嗎？</p></div></div>
+<div class="step"><div class="si">6</div><div class="st"><b>📢 Say 說</b><p>Reporter says:</p><div class="rep">“Station 2: Vape smoke is 2nd-hand smoke.”</div></div></div>
+<button class="done" id="done">👍 We did it! 完成！</button>
+<div class="tip">Wait for the music. Then go to the next station. 等音樂換了，再去下一站。</div>
+</div></div></div>
+<script>
+var EN="Other people breathe the smoke. It is 2nd-hand smoke.", ZH="別人會吸到煙。這是二手菸。";
+function $(id){ return document.getElementById(id); }
+
+/* ---------- Scan2Play (safe if the page is opened outside Scan2Play) ---------- */
+function S2P(){ return window.Scan2Play || null; }
+var score = { record: 0, quiz: 0, draw: 0 }, MAX = 3, finished = false;
+function sendAnswer(obj){ try { var s = S2P(); if (s) s.answer(obj); } catch (e) { console.warn(e); } }
+function total(){ return score.record + score.quiz + score.draw; }
+function setStatus(id, msg, bad){ var el = $(id); el.textContent = msg; el.className = 'status' + (bad ? ' bad' : ''); }
+
+try {
+  var s0 = S2P();
+  if (s0 && s0.getStudent) s0.getStudent().then(function(s){
+    if (s && s.name) $('hi').textContent = '🕵️ Hi, Detective ' + s.name + '!';
+  }).catch(function(){});
+} catch (e) {}
+
+/* ---------- Text to speech ---------- */
+var voices = [];
+function loadVoices(){ try { voices = speechSynthesis.getVoices() || []; } catch (e) {} }
+loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+function pickVoice(lang){
+  var l = lang.toLowerCase(), base = l.split('-')[0];
+  return voices.find(function(v){ return v.lang && v.lang.toLowerCase().replace('_','-') === l; })
+      || voices.find(function(v){ return v.lang && v.lang.toLowerCase().indexOf(base) === 0; }) || null;
+}
+function utter(text, lang, rate){
+  var u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate;
+  var v = pickVoice(lang); if (v) u.voice = v; return u;
+}
+function say(parts, lang, rate){
+  if (!('speechSynthesis' in window)) { alert('This device cannot read aloud. Please read the words together.'); return; }
+  speechSynthesis.cancel();
+  parts.forEach(function(t){ speechSynthesis.speak(utter(t, lang, rate)); });
+}
+$('listen').addEventListener('click', function(){ say([EN, EN], 'en-US', 0.75); });
+$('wordbtn').addEventListener('click', function(){ say(['second-hand smoke','second-hand smoke'], 'en-US', 0.7); });
+$('zhbtn').addEventListener('click', function(){ say([ZH], 'zh-TW', 0.9); });
+
+/* ---------- Step 1: voice recording ---------- */
+var recording = false, recTimer = null;
+$('recbtn').addEventListener('click', async function(){
+  var btn = this, s = S2P();
+  if (!s || !s.startRecording) { setStatus('recstatus', 'Recording works inside Scan2Play. 請在 Scan2Play 裡錄音。', true); return; }
+  if (!recording) {
+    try {
+      try { speechSynthesis.cancel(); } catch (e) {}
+      await s.startRecording();
+      recording = true; btn.classList.add('on'); btn.textContent = '⏹ Stop 停止';
+      setStatus('recstatus', '🎙️ Say “2nd-hand smoke” 2 times… 說兩次');
+      recTimer = setTimeout(function(){ if (recording) btn.click(); }, 10000); // auto-stop after 10 s
+    } catch (e) { setStatus('recstatus', 'Cannot use the microphone. 無法使用麥克風。', true); }
+  } else {
+    clearTimeout(recTimer); recording = false; btn.disabled = true;
+    try {
+      var rec = await s.stopRecording();
+      sendAnswer({ question: "Station 2: Say '2nd-hand smoke' 2 times (recording)", answer: rec.dataUrl });
+      score.record = 1; $('s1').classList.add('ok'); $('s1').textContent = '✓';
+      setStatus('recstatus', '✅ Sent! 已送出！ (Tap to record again 可以再錄)');
+    } catch (e) { setStatus('recstatus', 'Recording failed. Try again. 再試一次。', true); }
+    btn.disabled = false; btn.classList.remove('on'); btn.textContent = '🎤 Record again 再錄';
+  }
+});
+
+/* ---------- Step 3: quick question (first try is sent and scored) ---------- */
+var quizSent = false, quizSolved = false;
+document.querySelectorAll('#choices button').forEach(function(b){
+  b.addEventListener('click', function(){
+    if (quizSolved) return;
+    var a = b.dataset.a, ok = a === '2nd-hand smoke';
+    if (!quizSent) {
+      quizSent = true;
+      sendAnswer({ question: "Station 2: Other people breathe the smoke. It is ______.", answer: a, correct: ok, points: ok ? 1 : 0 });
+      if (ok) score.quiz = 1;
+    }
+    if (ok) {
+      quizSolved = true; b.classList.add('right'); $('s3').classList.add('ok'); $('s3').textContent = '✓';
+      setStatus('qstatus', '💨 Yes! It is 2nd-hand smoke. 答對了！');
+      say(['It is second-hand smoke.'], 'en-US', 0.8);
+    } else {
+      b.classList.add('wrong'); b.disabled = true;
+      setStatus('qstatus', 'Try again! 再試一次！', true);
+    }
+  });
+});
+
+/* ---------- Step 4: drawing ---------- */
+var pad = $('pad'), ctx = pad.getContext('2d'), drawing = false, inked = false, color = '#1D2433';
+function blank(){ ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, pad.width, pad.height); inked = false; }
+blank();
+function pt(e){ var r = pad.getBoundingClientRect(); return { x: (e.clientX - r.left) * pad.width / r.width, y: (e.clientY - r.top) * pad.height / r.height }; }
+pad.addEventListener('pointerdown', function(e){
+  drawing = true; pad.setPointerCapture(e.pointerId); var p = pt(e);
+  ctx.strokeStyle = color; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke(); inked = true;
+});
+pad.addEventListener('pointermove', function(e){ if (!drawing) return; var p = pt(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+['pointerup','pointercancel','pointerleave'].forEach(function(t){ pad.addEventListener(t, function(){ drawing = false; }); });
+document.querySelectorAll('#colors .dot').forEach(function(d){
+  d.addEventListener('click', function(){
+    document.querySelectorAll('#colors .dot').forEach(function(x){ x.classList.remove('sel'); });
+    d.classList.add('sel'); color = d.dataset.c;
+  });
+});
+$('clear').addEventListener('click', blank);
+$('sendpic').addEventListener('click', function(){
+  if (!inked) { setStatus('picstatus', 'Draw something first! 先畫畫！', true); return; }
+  sendAnswer({ question: "Station 2: My picture of 2nd-hand smoke (drawing)", answer: pad.toDataURL('image/jpeg', 0.7) });
+  score.draw = 1; $('s4').classList.add('ok'); $('s4').textContent = '✓';
+  setStatus('picstatus', '✅ Picture sent! 圖片已送出！');
+});
+
+/* ---------- Done: finish the game ---------- */
+$('done').addEventListener('click', function(){
+  if (finished) return;
+  if (recording) { setStatus('recstatus', 'Stop the recording first. 請先停止錄音。', true); return; }
+  finished = true;
+  try { var s = S2P(); if (s) s.finish({ score: total(), maxScore: MAX }); } catch (e) { console.warn(e); }
+  this.disabled = true;
+  this.textContent = '⭐ Great job, detectives! 太棒了！ (' + total() + '/' + MAX + ')';
+});
+</script>
+</body></html>
